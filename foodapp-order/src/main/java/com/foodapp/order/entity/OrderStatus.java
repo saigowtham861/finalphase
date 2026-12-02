@@ -1,0 +1,6 @@
+package com.foodapp.order.entity;
+
+public enum OrderStatus {
+    CREATED, PAYMENT_PENDING, PLACED, ACCEPTED, PREPARING, READY_FOR_PICKUP, PICKED_UP, DELIVERED,
+    CANCELLED, REJECTED, PAYMENT_FAILED
+}

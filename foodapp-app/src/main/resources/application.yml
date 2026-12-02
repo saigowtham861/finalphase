@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: foodapp
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/foodapp?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&connectionTimeZone=Asia/Kolkata
+    username: ${DB_USER:foodapp}
+    password: ${DB_PASSWORD:foodapp}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    hibernate:
+      ddl-auto: none          # schema is owned by Flyway
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: Asia/Kolkata
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  pricing:
+    tax-percent: 5
+    base-delivery-fee: 20
+    free-delivery-km: 2
+    per-km-fee: 8
+    free-delivery-above: 499
+    max-delivery-km: 10
+  payment:
+    provider: ${PAYMENT_PROVIDER:mock}      # mock | razorpay
+    razorpay:
+      key-id: ${RAZORPAY_KEY_ID:}
+      key-secret: ${RAZORPAY_KEY_SECRET:}
+      webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  dispatch:
+    offer-ttl-seconds: 30
+    search-radius-km: 5
+  jwt:
+    # MUST be overridden in production (min 32 chars) via env var JWT_SECRET
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-1234}
+    access-ttl-minutes: 30
+    refresh-ttl-days: 30
+  otp:
+    dev-mode: ${OTP_DEV_MODE:true}   # true => OTP is always 123456
+    ttl-minutes: 5
+    max-requests-per-10min: 5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
